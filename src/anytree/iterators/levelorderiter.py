@@ -37,17 +37,4 @@ class LevelOrderIter(AbstractIter):
 
     @staticmethod
     def _iter(children, filter_, stop, maxlevel):
-        level = 1
-        while children:
-            next_children = []
-            level += 1
-            if AbstractIter._abort_at_level(level, maxlevel):
-                for child in children:
-                    if filter_(child):
-                        yield child
-            else:
-                for child in children:
-                    if filter_(child):
-                        yield child
-                    next_children += AbstractIter._get_children(child.children, stop)
-            children = next_children
+        pass

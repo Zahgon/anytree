@@ -41,7 +41,7 @@ class AbstractStyle:
     @property
     def empty(self):
         """Empty string as placeholder."""
-        return " " * len(self.end)
+        pass
 
     def __repr__(self):
         classname = self.__class__.__name__
@@ -272,25 +272,11 @@ class RenderTree:
         return self.__next(self.node, ())
 
     def __next(self, node, continues, level=0):
-        yield RenderTree.__item(node, continues, self.style)
-        level += 1
-        if self.maxlevel is None or level < self.maxlevel:
-            children = node.children
-            if children:
-                children = self.childiter(children)
-                for child, is_last in _is_last(children):
-                    yield from self.__next(child, (*continues, not is_last), level=level)
+        pass
 
     @staticmethod
     def __item(node, continues, style):
-        if not continues:
-            return Row("", "", node)
-        items = [style.vertical if cont else style.empty for cont in continues]
-        indent = "".join(items[:-1])
-        branch = style.cont if continues[-1] else style.end
-        pre = indent + branch
-        fill = "".join(items)
-        return Row(pre, fill, node)
+        pass
 
     def __str__(self):
         def get():
@@ -333,18 +319,7 @@ class RenderTree:
                 └── sub1Ca
 
         """
-
-        def get():
-            if callable(attrname):
-                for row in self:
-                    attr = attrname(row.node)
-                    yield from _format_row_any(row, attr)
-            else:
-                for row in self:
-                    attr = getattr(row.node, attrname, "")
-                    yield from _format_row_any(row, attr)
-
-        return "\n".join(get())
+        pass
 
 
 def _format_row_any(row, attr):
@@ -358,18 +333,4 @@ def _format_row_any(row, attr):
 
 
 def _is_last(iterable):
-    iter_ = iter(iterable)
-    try:
-        nextitem = next(iter_)
-    except StopIteration:
-        pass
-    else:
-        item = nextitem
-        while True:
-            try:
-                nextitem = next(iter_)
-                yield item, False
-            except StopIteration:
-                yield nextitem, True
-                break
-            item = nextitem
+    pass

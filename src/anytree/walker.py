@@ -63,31 +63,11 @@ class Walker:
           ...
         anytree.walker.WalkError: Node('/a') and Node('/b') are not part of the same tree.
         """
-        startpath = start.path
-        endpath = end.path
-        if start.root is not end.root:
-            msg = f"{start!r} and {end!r} are not part of the same tree."
-            raise WalkError(msg)
-        # common
-        common = Walker.__calc_common(startpath, endpath)
-        if ASSERTIONS:  # pragma: no branch
-            assert common[0] is start.root
-        len_common = len(common)
-        # upwards
-        if start is common[-1]:
-            upwards = ()
-        else:
-            upwards = tuple(reversed(startpath[len_common:]))
-        # down
-        if end is common[-1]:
-            down = ()
-        else:
-            down = endpath[len_common:]
-        return upwards, common[-1], down
+        pass
 
     @staticmethod
     def __calc_common(start, end):
-        return tuple(si for si, ei in zip(start, end) if si is ei)
+        pass
 
 
 class WalkError(RuntimeError):

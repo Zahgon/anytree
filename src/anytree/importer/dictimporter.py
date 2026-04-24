@@ -35,15 +35,7 @@ class DictImporter:
 
     def import_(self, data):
         """Import tree from `data`."""
-        return self.__import(data)
+        pass
 
     def __import(self, data, parent=None):
-        if ASSERTIONS:  # pragma: no branch
-            assert isinstance(data, dict)
-            assert "parent" not in data
-        attrs = dict(data)
-        children = attrs.pop("children", [])
-        node = self.nodecls(parent=parent, **attrs)
-        for child in children:
-            self.__import(child, parent=node)
-        return node
+        pass

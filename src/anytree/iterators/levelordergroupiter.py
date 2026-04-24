@@ -43,17 +43,8 @@ class LevelOrderGroupIter(AbstractIter):
 
     @staticmethod
     def _iter(children, filter_, stop, maxlevel):
-        level = 1
-        while children:
-            yield tuple(child for child in children if filter_(child))
-            level += 1
-            if AbstractIter._abort_at_level(level, maxlevel):
-                break
-            children = LevelOrderGroupIter._get_grandchildren(children, stop)
+        pass
 
     @staticmethod
     def _get_grandchildren(children, stop):
-        next_children = []
-        for child in children:
-            next_children = next_children + AbstractIter._get_children(child.children, stop)
-        return next_children
+        pass

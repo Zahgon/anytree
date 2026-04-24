@@ -53,13 +53,12 @@ class JsonImporter:
         self.kwargs = kwargs
 
     def __import(self, data):
-        dictimporter = self.dictimporter or DictImporter()
-        return dictimporter.import_(data)
+        pass
 
     def import_(self, data):
         """Read JSON from `data`."""
-        return self.__import(json.loads(data, **self.kwargs))
+        pass
 
     def read(self, filehandle):
         """Read JSON from `filehandle`."""
-        return self.__import(json.load(filehandle, **self.kwargs))
+        pass

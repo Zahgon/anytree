@@ -113,64 +113,26 @@ class NodeMixin:
         >>> marc.is_root
         True
         """
-        if hasattr(self, "_NodeMixin__parent"):
-            return self.__parent
-        return None
+        pass
 
     @parent.setter
     def parent(self, value):
-        if value is not None and not isinstance(value, (NodeMixin, LightNodeMixin)):
-            msg = f"Parent node {value!r} is not of type 'NodeMixin'."
-            raise TreeError(msg)
-        if hasattr(self, "_NodeMixin__parent"):
-            parent = self.__parent
-        else:
-            parent = None
-        if parent is not value:
-            self.__check_loop(value)
-            self.__detach(parent)
-            self.__attach(value)
+        pass
 
     def __check_loop(self, node):
-        if node is not None:
-            if node is self:
-                msg = "Cannot set parent. %r cannot be parent of itself."
-                raise LoopError(msg % (self,))
-            if any(child is self for child in node.iter_path_reverse()):
-                msg = "Cannot set parent. %r is parent of %r."
-                raise LoopError(msg % (self, node))
+        pass
 
     def __detach(self, parent):
         # pylint: disable=W0212,W0238
-        if parent is not None:
-            self._pre_detach(parent)
-            parentchildren = parent.__children_or_empty
-            if ASSERTIONS:  # pragma: no branch
-                assert any(child is self for child in parentchildren), "Tree is corrupt."  # pragma: no cover
-            # ATOMIC START
-            parent.__children = [child for child in parentchildren if child is not self]
-            self.__parent = None
-            # ATOMIC END
-            self._post_detach(parent)
+        pass
 
     def __attach(self, parent):
         # pylint: disable=W0212
-        if parent is not None:
-            self._pre_attach(parent)
-            parentchildren = parent.__children_or_empty
-            if ASSERTIONS:  # pragma: no branch
-                assert not any(child is self for child in parentchildren), "Tree is corrupt."  # pragma: no cover
-            # ATOMIC START
-            parentchildren.append(self)
-            self.__parent = parent
-            # ATOMIC END
-            self._post_attach(parent)
+        pass
 
     @property
     def __children_or_empty(self):
-        if not hasattr(self, "_NodeMixin__children"):
-            self.__children = []
-        return self.__children
+        pass
 
     @property
     def children(self):
@@ -221,51 +183,21 @@ class NodeMixin:
             ...
         anytree.node.exceptions.TreeError: Cannot add node Node('/n/a') multiple times as child.
         """
-        return tuple(self.__children_or_empty)
+        pass
 
     @staticmethod
     def __check_children(children):
-        seen = set()
-        for child in children:
-            if not isinstance(child, (NodeMixin, LightNodeMixin)):
-                msg = f"Cannot add non-node object {child!r}. It is not a subclass of 'NodeMixin'."
-                raise TreeError(msg)
-            childid = id(child)
-            if childid not in seen:
-                seen.add(childid)
-            else:
-                msg = f"Cannot add node {child!r} multiple times as child."
-                raise TreeError(msg)
+        pass
 
     @children.setter  # type: ignore[no-redef]
     def children(self, children):
         # convert iterable to tuple
-        children = tuple(children)
-        NodeMixin.__check_children(children)
-        # ATOMIC start
-        old_children = self.children
-        del self.children
-        try:
-            self._pre_attach_children(children)
-            for child in children:
-                child.parent = self
-            self._post_attach_children(children)
-            if ASSERTIONS:  # pragma: no branch
-                assert len(self.children) == len(children)
-        except Exception:
-            self.children = old_children
-            raise
+        pass
         # ATOMIC end
 
     @children.deleter  # type: ignore[no-redef]
     def children(self):
-        children = self.children
-        self._pre_detach_children(children)
-        for child in self.children:
-            child.parent = None
-        if ASSERTIONS:  # pragma: no branch
-            assert len(self.children) == 0
-        self._post_detach_children(children)
+        pass
 
     def _pre_detach_children(self, children):
         """Method call before detaching `children`."""
@@ -318,14 +250,11 @@ class NodeMixin:
         Node('/Udo/Marc')
         Node('/Udo')
         """
-        node = self
-        while node is not None:
-            yield node
-            node = node.parent
+        pass
 
     @property
     def _path(self):
-        return tuple(reversed(list(self.iter_path_reverse())))
+        pass
 
     @property
     def ancestors(self):
@@ -343,9 +272,7 @@ class NodeMixin:
         >>> lian.ancestors
         (Node('/Udo'), Node('/Udo/Marc'))
         """
-        if self.parent is None:
-            return ()
-        return self.parent.path
+        pass
 
     @property
     def anchestors(self):
@@ -355,8 +282,7 @@ class NodeMixin:
         The attribute `anchestors` is just a typo of `ancestors`. Please use `ancestors`.
         This attribute will be removed in the 3.0.0 release.
         """
-        warnings.warn(".anchestors was a typo and will be removed in version 3.0.0", DeprecationWarning, stacklevel=2)
-        return self.ancestors
+        pass
 
     @property
     def descendants(self):
@@ -376,7 +302,7 @@ class NodeMixin:
         >>> lian.descendants
         (Node('/Udo/Marc/Lian/Soe'),)
         """
-        return tuple(PreOrderIter(self))[1:]
+        pass
 
     @property
     def root(self):
@@ -394,10 +320,7 @@ class NodeMixin:
         >>> lian.root
         Node('/Udo')
         """
-        node = self
-        while node.parent is not None:
-            node = node.parent
-        return node
+        pass
 
     @property
     def siblings(self):
@@ -419,10 +342,7 @@ class NodeMixin:
         >>> loui.siblings
         (Node('/Udo/Marc/Lian'), Node('/Udo/Marc/Lazy'))
         """
-        parent = self.parent
-        if parent is None:
-            return ()
-        return tuple(node for node in parent.children if node is not self)
+        pass
 
     @property
     def leaves(self):
@@ -440,7 +360,7 @@ class NodeMixin:
         >>> marc.leaves
         (Node('/Udo/Marc/Lian'), Node('/Udo/Marc/Loui'), Node('/Udo/Marc/Lazy'))
         """
-        return tuple(PreOrderIter(self, filter_=lambda node: node.is_leaf))
+        pass
 
     @property
     def is_leaf(self):
@@ -458,7 +378,7 @@ class NodeMixin:
         >>> lian.is_leaf
         True
         """
-        return len(self.__children_or_empty) == 0
+        pass
 
     @property
     def is_root(self):
@@ -476,7 +396,7 @@ class NodeMixin:
         >>> lian.is_root
         False
         """
-        return self.parent is None
+        pass
 
     @property
     def height(self):
@@ -494,10 +414,7 @@ class NodeMixin:
         >>> lian.height
         0
         """
-        children = self.__children_or_empty
-        if children:
-            return max(child.height for child in children) + 1
-        return 0
+        pass
 
     @property
     def depth(self):
@@ -515,11 +432,7 @@ class NodeMixin:
         >>> lian.depth
         2
         """
-        # count without storing the entire path
-        # pylint: disable=W0631
-        for depth, _ in enumerate(self.iter_path_reverse()):
-            continue
-        return depth
+        pass
 
     @property
     def size(self):
@@ -541,11 +454,7 @@ class NodeMixin:
         >>> loui.size
         1
         """
-        # count without storing the entire path
-        # pylint: disable=W0631
-        for size, _ in enumerate(PreOrderIter(self), 1):
-            continue
-        return size
+        pass
 
     def _pre_detach(self, parent):
         """Method call before detaching from `parent`."""

@@ -37,13 +37,8 @@ class PostOrderIter(AbstractIter):
 
     @staticmethod
     def _iter(children, filter_, stop, maxlevel):
-        return PostOrderIter.__next(children, 1, filter_, stop, maxlevel)
+        pass
 
     @staticmethod
     def __next(children, level, filter_, stop, maxlevel):
-        if not AbstractIter._abort_at_level(level, maxlevel):
-            for child in children:
-                grandchildren = AbstractIter._get_children(child.children, stop)
-                yield from PostOrderIter.__next(grandchildren, level + 1, filter_, stop, maxlevel)
-                if filter_(child):
-                    yield child
+        pass

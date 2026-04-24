@@ -205,10 +205,7 @@ class Resolver:
         >>> relaxedresolver.glob(top, "..")
         []
         """
-        node, parts = self.__start(node, path, self.__match)
-        if node is None and self.relax:
-            return []
-        return self.__glob(node, parts)
+        pass
 
     def __start(self, node, path, cmp_):
         sep = node.separator
@@ -232,77 +229,18 @@ class Resolver:
         return node, parts
 
     def __glob(self, node, parts):
-        if ASSERTIONS:  # pragma: no branch
-            assert node is not None
-
-        if not parts:
-            return [node]
-
-        name = parts[0]
-        remainder = parts[1:]
-
-        # handle relative
-        if name == "..":
-            parent = node.parent
-            if parent is None:
-                if self.relax:
-                    return []
-                raise RootResolverError(node)
-            return self.__glob(parent, remainder)
-
-        if name in ("", "."):
-            return self.__glob(node, remainder)
-
-        # handle recursive
-        if name == "**":
-            matches = []
-            for subnode in PreOrderIter(node):
-                try:
-                    for match in self.__glob(subnode, remainder):
-                        if match not in matches:
-                            matches.append(match)
-                except ChildResolverError:
-                    pass
-            return matches
-
-        matches = self.__find(node, name, remainder)
-        if not matches and not Resolver.is_wildcard(name) and not self.relax:
-            raise ChildResolverError(node, name, self.pathattr)
-        return matches
+        pass
 
     def __find(self, node, pat, remainder):
-        matches = []
-        for child in node.children:
-            name = _getattr(child, self.pathattr)
-            try:
-                if self.__match(name, pat):
-                    if remainder:
-                        matches += self.__glob(child, remainder)
-                    else:
-                        matches.append(child)
-            except ResolverError as exc:
-                if not Resolver.is_wildcard(pat):
-                    raise exc
-        return matches
+        pass
 
     @staticmethod
     def is_wildcard(path):
         """Return `True` is a wildcard."""
-        return "?" in path or "*" in path
+        pass
 
     def __match(self, name, pat):
-        k = (pat, self.ignorecase)
-        try:
-            re_pat = Resolver._match_cache[k]
-        except KeyError:
-            res = Resolver.__translate(pat)
-            if len(Resolver._match_cache) >= _MAXCACHE:
-                Resolver._match_cache.clear()
-            flags = 0
-            if self.ignorecase:
-                flags |= re.IGNORECASE
-            Resolver._match_cache[k] = re_pat = re.compile(res, flags=flags)
-        return re_pat.match(name) is not None
+        pass
 
     def __cmp(self, name, pat):
         if self.ignorecase:
@@ -311,15 +249,7 @@ class Resolver:
 
     @staticmethod
     def __translate(pat):
-        re_pat = ""
-        for char in pat:
-            if char == "*":
-                re_pat += ".*"
-            elif char == "?":
-                re_pat += "."
-            else:
-                re_pat += re.escape(char)
-        return r"(?ms)" + re_pat + r"\Z"
+        pass
 
 
 class ResolverError(RuntimeError):

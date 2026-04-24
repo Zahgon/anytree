@@ -197,60 +197,39 @@ class DotExporter:
 
     @staticmethod
     def _default_nodenamefunc(node):
-        return node.name
+        pass
 
     @staticmethod
     def _default_nodeattrfunc(node):
         # pylint: disable=unused-argument
-        return None
+        pass
 
     @staticmethod
     def _default_edgeattrfunc(node, child):
         # pylint: disable=unused-argument
-        return None
+        pass
 
     @staticmethod
     def _default_edgetypefunc(node, child):
         # pylint: disable=unused-argument
-        return "->"
+        pass
 
     @staticmethod
     def _default_filter(node):
         # pylint: disable=unused-argument
-        return True
+        pass
 
     def __iter(self, indent, nodenamefunc, nodeattrfunc, edgeattrfunc, edgetypefunc, filter_):
-        yield f"{self.graph} {self.name} {{"
-        yield from self.__iter_options(indent)
-        yield from self.__iter_nodes(indent, nodenamefunc, nodeattrfunc, filter_)
-        yield from self.__iter_edges(indent, nodenamefunc, edgeattrfunc, edgetypefunc, filter_)
-        yield "}"
+        pass
 
     def __iter_options(self, indent):
-        options = self.options
-        if options:
-            for option in options:
-                yield f"{indent}{option}"
+        pass
 
     def __iter_nodes(self, indent, nodenamefunc, nodeattrfunc, filter_):
-        for node in PreOrderIter(self.node, filter_=filter_, stop=self.stop, maxlevel=self.maxlevel):
-            nodename = nodenamefunc(node)
-            nodeattr = nodeattrfunc(node)
-            nodeattr = f" [{nodeattr}]" if nodeattr is not None else ""
-            yield f'{indent}"{DotExporter.esc(nodename)}"{nodeattr};'
+        pass
 
     def __iter_edges(self, indent, nodenamefunc, edgeattrfunc, edgetypefunc, filter_):
-        maxlevel = self.maxlevel - 1 if self.maxlevel else None
-        for node in PreOrderIter(self.node, filter_=filter_, stop=self.stop, maxlevel=maxlevel):
-            nodename = nodenamefunc(node)
-            for child in node.children:
-                if not filter_(child):
-                    continue
-                childname = nodenamefunc(child)
-                edgeattr = edgeattrfunc(node, child)
-                edgetype = edgetypefunc(node, child)
-                edgeattr = f" [{edgeattr}]" if edgeattr is not None else ""
-                yield f'{indent}"{DotExporter.esc(nodename)}" {edgetype} "{DotExporter.esc(childname)}"{edgeattr};'
+        pass
 
     def to_dotfile(self, filename):
         """
@@ -275,9 +254,7 @@ class DotExporter:
 
             $ dot tree.dot -T png -o tree.png
         """
-        with codecs.open(filename, "w", "utf-8") as file:
-            for line in self:
-                file.write(f"{line}\n")
+        pass
 
     def to_picture(self, filename):
         """
@@ -287,24 +264,12 @@ class DotExporter:
 
         *`graphviz` needs to be installed, before usage of this method.*
         """
-        fileformat = path.splitext(filename)[1][1:]
-        with NamedTemporaryFile("wb", delete=False) as dotfile:
-            dotfilename = dotfile.name
-            for line in self:
-                dotfile.write((f"{line}\n").encode())
-            dotfile.flush()
-            cmd = ["dot", dotfilename, "-T", fileformat, "-o", filename]
-            check_call(cmd)
-        try:
-            remove(dotfilename)
-        # pylint: disable=broad-exception-caught
-        except Exception:  # pragma: no cover
-            logging.getLogger(__name__).warning("Could not remove temporary file %s", dotfilename)
+        pass
 
     @staticmethod
     def esc(value):
         """Escape Strings."""
-        return _RE_ESC.sub(lambda m: rf"\{m.group(0)}", str(value))
+        pass
 
 
 class UniqueDotExporter(DotExporter):
@@ -446,13 +411,8 @@ class UniqueDotExporter(DotExporter):
 
     # pylint: disable=arguments-differ
     def _default_nodenamefunc(self, node):
-        node_id = id(node)
-        try:
-            num = self.__node_ids[node_id]
-        except KeyError:
-            num = self.__node_ids[node_id] = next(self.__node_counter)
-        return hex(num)
+        pass
 
     @staticmethod
     def _default_nodeattrfunc(node):
-        return f'label="{node.name}"'
+        pass

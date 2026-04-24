@@ -40,11 +40,4 @@ class PreOrderIter(AbstractIter):
 
     @staticmethod
     def _iter(children, filter_, stop, maxlevel):
-        for child_ in children:
-            if stop(child_):
-                continue
-            if filter_(child_):
-                yield child_
-            if not AbstractIter._abort_at_level(2, maxlevel):
-                descendantmaxlevel = maxlevel - 1 if maxlevel else None
-                yield from PreOrderIter._iter(child_.children, filter_, stop, descendantmaxlevel)
+        pass

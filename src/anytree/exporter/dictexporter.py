@@ -55,26 +55,12 @@ class DictExporter:
 
     def export(self, node):
         """Export tree starting at `node`."""
-        attriter = self.attriter or (lambda attr_values: attr_values)
-        return self.__export(node, self.dictcls, attriter, self.childiter)
+        pass
 
     def __export(self, node, dictcls, attriter, childiter, level=1):
-        attr_values = attriter(self._iter_attr_values(node))
-        data = dictcls(attr_values)
-        maxlevel = self.maxlevel
-        if maxlevel is None or level < maxlevel:
-            children = [
-                self.__export(child, dictcls, attriter, childiter, level=level + 1)
-                for child in childiter(node.children)
-            ]
-            if children:
-                data["children"] = children
-        return data
+        pass
 
     @staticmethod
     def _iter_attr_values(node):
         # pylint: disable=C0103
-        for k, v in node.__dict__.items():
-            if k in ("_NodeMixin__children", "_NodeMixin__parent"):
-                continue
-            yield k, v
+        pass

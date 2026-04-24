@@ -47,13 +47,4 @@ class ZigZagGroupIter(AbstractIter):
 
     @staticmethod
     def _iter(children, filter_, stop, maxlevel):
-        if children:
-            if ASSERTIONS:  # pragma: no branch
-                assert len(children) == 1
-            _iter = LevelOrderGroupIter(children[0], filter_, stop, maxlevel)
-            while True:
-                try:
-                    yield next(_iter)
-                    yield tuple(reversed(next(_iter)))
-                except StopIteration:
-                    break
+        pass

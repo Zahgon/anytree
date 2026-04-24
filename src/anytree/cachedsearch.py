@@ -17,10 +17,7 @@ except ImportError:
         # pylint: disable=W0613
         def decorator(func):
             @wraps(func)
-            def wrapped(*args, **kwargs):
-                return func(*args, **kwargs)
-
-            return wrapped
+            pass
 
         return decorator
 

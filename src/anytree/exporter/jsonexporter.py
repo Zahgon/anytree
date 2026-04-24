@@ -57,17 +57,12 @@ class JsonExporter:
         self.kwargs = kwargs
 
     def _export(self, node):
-        dictexporter = self.dictexporter or DictExporter()
-        if self.maxlevel is not None:
-            dictexporter.maxlevel = self.maxlevel
-        return dictexporter.export(node)
+        pass
 
     def export(self, node):
         """Return JSON for tree starting at `node`."""
-        data = self._export(node)
-        return json.dumps(data, **self.kwargs)
+        pass
 
     def write(self, node, filehandle):
         """Write JSON to `filehandle` starting at `node`."""
-        data = self._export(node)
-        return json.dump(data, filehandle, **self.kwargs)
+        pass

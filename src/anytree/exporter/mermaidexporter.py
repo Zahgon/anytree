@@ -159,49 +159,29 @@ class MermaidExporter:
 
     # pylint: disable=arguments-differ
     def _default_nodenamefunc(self, node):
-        node_id = id(node)
-        try:
-            num = self.__node_ids[node_id]
-        except KeyError:
-            num = self.__node_ids[node_id] = next(self.__node_counter)
-        return f"N{num}"
+        pass
 
     @staticmethod
     def _default_nodefunc(node):
         # pylint: disable=W0613
-        return f'["{MermaidExporter.esc(node.name)}"]'
+        pass
 
     @staticmethod
     def _default_edgefunc(node, child):
         # pylint: disable=W0613
-        return "-->"
+        pass
 
     def __iter(self, indent, nodenamefunc, nodefunc, edgefunc, filter_, stop):
-        yield f"{self.graph} {self.name}"
-        yield from self.__iter_options(indent)
-        yield from self.__iter_nodes(indent, nodenamefunc, nodefunc, filter_, stop)
-        yield from self.__iter_edges(indent, nodenamefunc, edgefunc, filter_, stop)
+        pass
 
     def __iter_options(self, indent):
-        options = self.options
-        if options:
-            for option in options:
-                yield f"{indent}{option}"
+        pass
 
     def __iter_nodes(self, indent, nodenamefunc, nodefunc, filter_, stop):
-        for node in PreOrderIter(self.node, filter_=filter_, stop=stop, maxlevel=self.maxlevel):
-            nodename = nodenamefunc(node)
-            yield f"{indent}{nodename}{nodefunc(node)}"
+        pass
 
     def __iter_edges(self, indent, nodenamefunc, edgefunc, filter_, stop):
-        maxlevel = self.maxlevel - 1 if self.maxlevel else None
-        for node in PreOrderIter(self.node, filter_=filter_, stop=stop, maxlevel=maxlevel):
-            nodename = nodenamefunc(node)
-            for child in node.children:
-                if filter_(child) and not stop(child):
-                    childname = nodenamefunc(child)
-                    edge = edgefunc(node, child)
-                    yield f"{indent}{nodename}{edge}{childname}"
+        pass
 
     def to_file(self, filename):
         """
@@ -221,13 +201,9 @@ class MermaidExporter:
         >>> from anytree.exporter import MermaidExporter
         >>> MermaidExporter(root).to_file("tree.md")
         """
-        with codecs.open(filename, "w", "utf-8") as file:
-            file.write("```mermaid\n")
-            for line in self:
-                file.write(f"{line}\n")
-            file.write("```")
+        pass
 
     @staticmethod
     def esc(value):
         """Escape Strings."""
-        return _RE_ESC.sub(lambda m: rf"\{m.group(0)}", str(value))
+        pass

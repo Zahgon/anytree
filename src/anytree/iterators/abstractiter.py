@@ -19,22 +19,17 @@ class AbstractIter:
         self.__iter = None
 
     def __init(self):
-        node = self.node
-        maxlevel = self.maxlevel
-        filter_ = self.filter_ or AbstractIter.__default_filter
-        stop = self.stop or AbstractIter.__default_stop
-        children = [] if AbstractIter._abort_at_level(1, maxlevel) else AbstractIter._get_children([node], stop)
-        return self._iter(children, filter_, stop, maxlevel)
+        pass
 
     @staticmethod
     def __default_filter(node):
         # pylint: disable=W0613
-        return True
+        pass
 
     @staticmethod
     def __default_stop(node):
         # pylint: disable=W0613
-        return False
+        pass
 
     def __iter__(self):
         return self
@@ -50,8 +45,8 @@ class AbstractIter:
 
     @staticmethod
     def _abort_at_level(level, maxlevel):
-        return maxlevel is not None and level > maxlevel
+        pass
 
     @staticmethod
     def _get_children(children, stop):
-        return [child for child in children if not stop(child)]
+        pass
